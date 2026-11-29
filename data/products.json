@@ -1,0 +1,14 @@
+[
+  { "id": "ALQ-001", "name": "Leche Entera Alquería 1L", "price": 4500, "unit": "Unidad", "stock": 50, "active": true },
+  { "id": "ALQ-002", "name": "Leche Deslactosada Alquería 1L", "price": 4900, "unit": "Unidad", "stock": 50, "active": true },
+  { "id": "ALQ-003", "name": "Leche Alquería Chocolate 200ml", "price": 2200, "unit": "Unidad", "stock": 50, "active": true },
+  { "id": "ALQ-004", "name": "Yogurt Alquería Fresa 200g", "price": 2500, "unit": "Unidad", "stock": 50, "active": true },
+  { "id": "ALQ-005", "name": "Yogurt Griego Alquería Natural 150g", "price": 3800, "unit": "Unidad", "stock": 50, "active": true },
+  { "id": "ALQ-006", "name": "Kumis Alquería 1L", "price": 6200, "unit": "Unidad", "stock": 50, "active": true },
+  { "id": "ALQ-007", "name": "Queso Campesino Alquería 250g", "price": 7900, "unit": "Unidad", "stock": 50, "active": true },
+  { "id": "ALQ-008", "name": "Arequipe Alquería 250g", "price": 5200, "unit": "Unidad", "stock": 50, "active": true },
+  { "id": "ALQ-009", "name": "Crema de Leche Alquería 200ml", "price": 4300, "unit": "Unidad", "stock": 50, "active": true },
+  { "id": "ALQ-010", "name": "Leche en Polvo Alquería 900g", "price": 18900, "unit": "Bolsa", "stock": 50, "active": true },
+  { "id": "ALQ-011", "name": "Avena Alquería Lista 1L", "price": 5100, "unit": "Unidad", "stock": 50, "active": true },
+  { "id": "ALQ-012", "name": "Bon Yurt Alquería 150g", "price": 2100, "unit": "Unidad", "stock": 50, "active": true }
+]

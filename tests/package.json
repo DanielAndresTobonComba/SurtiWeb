@@ -1,0 +1,23 @@
+{
+  "name": "surtiweb-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pretest:emulador": "cp ../firestore.rules firestore.rules",
+    "test:emulador": "firebase emulators:exec --config firebase.json --project surtiweb \"TARGET=emulator playwright test\"",
+    "test:produccion": "TARGET=prod playwright test",
+    "reporte": "playwright show-report",
+    "precapturas": "cp ../firestore.rules firestore.rules",
+    "capturas": "firebase emulators:exec --config firebase.json --project surtiweb \"TARGET=emulator CAPTURAS=1 playwright test capturas.spec.js\"",
+    "pretest:seguridad": "cp ../firestore.rules firestore.rules",
+    "test:seguridad": "firebase emulators:exec --config firebase.json --project demo-seguridad --only firestore \"node --test seguridad.test.js\"",
+    "pretest:urls": "cp ../firestore.rules firestore.rules",
+    "test:urls": "firebase emulators:exec --config firebase.json --project surtiweb \"TARGET=emulator URLS=1 playwright test urls.spec.js\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@playwright/test": "^1.50.0",
+    "firebase": "^12.19.0",
+    "firebase-admin": "^13.10.0"
+  }
+}

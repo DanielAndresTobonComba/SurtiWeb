@@ -1,0 +1,501 @@
+:root {
+  --sw-blue: #1f7ae0;
+  --sw-blue-dark: #145ea8;
+  --sw-blue-light: #eaf3fd;
+  --sw-navy: #1c2b39;
+  --sw-bg: #f4f6f9;
+  --sw-white: #ffffff;
+  --sw-border: #e1e6ec;
+  --sw-text: #33414f;
+  --sw-text-light: #7c8a97;
+  --sw-green: #2e9e5b;
+  --sw-green-bg: #e6f7ec;
+  --sw-whatsapp: #25d366;
+  --sw-whatsapp-dark: #1da851;
+  --sw-red: #d3455b;
+  --sw-red-bg: #fbe9ec;
+}
+
+* { box-sizing: border-box; }
+
+/* Must win over any element's own `display` rule (e.g. .login-screen's
+   display:flex) so toggling the `hidden` attribute in JS always hides it. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--sw-bg);
+  color: var(--sw-text);
+}
+
+button { font-family: inherit; cursor: pointer; }
+input, select { font-family: inherit; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+.btn-primary { background: var(--sw-blue); color: var(--sw-white); }
+.btn-primary:hover { background: var(--sw-blue-dark); }
+.btn-block { width: 100%; }
+.btn-small { padding: 6px 12px; font-size: 13px; }
+.btn-ghost { background: transparent; color: var(--sw-blue); border: 1px solid var(--sw-border); }
+.btn-ghost:hover { background: var(--sw-blue-light); }
+.btn-whatsapp { background: var(--sw-whatsapp); color: var(--sw-white); padding: 12px 22px; font-size: 15px; }
+.btn-whatsapp:hover { background: var(--sw-whatsapp-dark); }
+.btn-icon-remove {
+  background: var(--sw-red-bg);
+  color: var(--sw-red);
+  border: none;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  line-height: 1;
+}
+.btn-icon-remove:hover { background: #f7d6db; }
+.btn-danger-ghost { background: transparent; color: var(--sw-red); border: 1px solid var(--sw-red); padding: 12px 18px; }
+.btn-danger-ghost:hover { background: var(--sw-red-bg); }
+
+/* ---------- Login screen ---------- */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--sw-blue-light) 0%, var(--sw-bg) 60%);
+}
+.login-card {
+  background: var(--sw-white);
+  border: 1px solid var(--sw-border);
+  border-radius: 10px;
+  padding: 36px 40px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 8px 24px rgba(28, 43, 57, 0.08);
+}
+.login-brand { display: flex; flex-direction: column; margin-bottom: 24px; }
+.brand-mark { font-size: 22px; font-weight: 800; color: var(--sw-blue); letter-spacing: -0.5px; }
+.brand-sub { font-size: 12px; color: var(--sw-text-light); }
+.login-card h1 { font-size: 18px; margin: 0 0 18px; color: var(--sw-navy); }
+.login-form { display: flex; flex-direction: column; gap: 6px; }
+.login-form label { font-size: 13px; font-weight: 600; margin-top: 10px; color: var(--sw-text); }
+.login-form input {
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.login-form input:focus { border-color: var(--sw-blue); }
+.login-form .btn { margin-top: 18px; }
+.auth-toggle { margin: 16px 0 0; font-size: 13px; text-align: center; }
+.auth-toggle a { color: var(--sw-blue); font-weight: 600; text-decoration: none; }
+.auth-toggle a:hover { text-decoration: underline; }
+.auth-hint { margin: -8px 0 8px; font-size: 13px; color: var(--sw-text-light); line-height: 1.4; }
+.form-error {
+  background: var(--sw-red-bg);
+  color: var(--sw-red);
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin: 8px 0 0;
+}
+
+/* ---------- App shell ---------- */
+.topbar {
+  background: var(--sw-white);
+  border-bottom: 1px solid var(--sw-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+}
+.topbar-brand { font-size: 20px; font-weight: 800; color: var(--sw-blue); letter-spacing: -0.5px; }
+.topbar-user { display: flex; align-items: center; gap: 14px; min-width: 0; font-size: 14px; color: var(--sw-text); }
+#user-display-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-user .btn { flex-shrink: 0; }
+
+.tabbar {
+  background: var(--sw-white);
+  border-bottom: 1px solid var(--sw-border);
+  padding: 0 28px;
+}
+.tab {
+  display: inline-block;
+  padding: 12px 4px;
+  margin-right: 24px;
+  font-size: 14px;
+  color: var(--sw-text-light);
+}
+.tab-active {
+  color: var(--sw-blue);
+  font-weight: 700;
+  border-bottom: 2px solid var(--sw-blue);
+}
+
+.content { padding: 24px 28px 48px; max-width: 980px; margin: 0 auto; }
+
+.panel {
+  background: var(--sw-white);
+  border: 1px solid var(--sw-border);
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--sw-border);
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+}
+.invoice-id-label { font-size: 12px; color: var(--sw-text-light); margin-right: 8px; }
+.invoice-id { font-size: 16px; font-weight: 700; color: var(--sw-navy); }
+.invoice-date { font-size: 13px; color: var(--sw-text-light); }
+
+.add-product-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+/* Product picker: custom dropdown (see ProductSelectorView). */
+.picker { position: relative; flex: 1; min-width: 0; }
+.picker-input {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: var(--sw-white);
+  color: var(--sw-text);
+  font-size: 14px;
+  outline: none;
+}
+.picker-input:focus { border-color: var(--sw-blue); }
+
+.picker-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--sw-white);
+  border: 1px solid #d5dbe2;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(28, 43, 57, 0.16);
+  overflow: hidden;
+}
+.picker-head,
+.picker-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+}
+.picker-head {
+  background: #f3f4f6;
+  border-bottom: 1px solid #d5dbe2;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sw-navy);
+}
+.picker-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
+.picker-option {
+  border-bottom: 1px solid #eceff2;
+  font-size: 14px;
+  color: var(--sw-text);
+  cursor: pointer;
+}
+.picker-option:last-child { border-bottom: none; }
+.picker-option:hover,
+.picker-option.is-active { background: #dcdcdc; }
+.picker-option[aria-disabled="true"] { color: #b3bcc5; cursor: not-allowed; background: none; }
+.picker-name { min-width: 0; }
+.picker-price { flex-shrink: 0; color: var(--sw-text-light); }
+.picker-status { margin: 0; padding: 14px; font-size: 13px; color: var(--sw-text-light); }
+.qty-input-standalone {
+  width: 90px;
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  padding: 9px 10px;
+  font-size: 14px;
+}
+
+.table-wrapper { margin-top: 18px; overflow-x: auto; }
+.invoice-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.invoice-table th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--sw-text-light);
+  border-bottom: 1px solid var(--sw-border);
+  padding: 10px 8px;
+}
+.invoice-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--sw-border);
+  vertical-align: middle;
+}
+.qty-input {
+  width: 64px;
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+.empty-state {
+  text-align: center;
+  color: var(--sw-text-light);
+  font-size: 13px;
+  padding: 24px 0;
+}
+
+.totals { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--sw-border); }
+.totals-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--sw-text-light);
+  padding: 4px 0;
+}
+.totals-row span:last-child { min-width: 120px; text-align: right; color: var(--sw-text); }
+.totals-row-final { font-size: 17px; font-weight: 700; color: var(--sw-navy); }
+.totals-row-final span:last-child { color: var(--sw-blue-dark); }
+
+.send-row { display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px; }
+
+/* ---------- Tabs ---------- */
+button.tab { background: none; border: none; border-bottom: 2px solid transparent; font-family: inherit; }
+button.tab:hover { color: var(--sw-blue); }
+button.tab.tab-active { border-bottom-color: var(--sw-blue); }
+
+/* ---------- Accounts (admin only) ---------- */
+.panel-title { font-size: 16px; margin: 0 0 14px; color: var(--sw-navy); }
+.panel-title-spaced { margin-top: 28px; }
+.account-form { display: flex; flex-direction: column; gap: 6px; max-width: 420px; }
+.account-form label { font-size: 13px; font-weight: 600; margin-top: 8px; }
+.account-form input,
+.role-select {
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: var(--sw-white);
+  outline: none;
+}
+.account-form input:focus,
+.role-select:focus { border-color: var(--sw-blue); }
+.account-form .btn { align-self: flex-start; margin-top: 12px; }
+.account-hint { margin: 8px 0 0; }
+.form-success {
+  background: var(--sw-green-bg);
+  color: var(--sw-green);
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin: 8px 0 0;
+}
+.accounts-search {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.accounts-search:focus { border-color: var(--sw-blue); }
+.accounts-status { font-size: 13px; color: var(--sw-text-light); margin: 12px 0 0; }
+.accounts-list { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--sw-border); }
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--sw-border);
+}
+.account-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.account-name { font-weight: 600; color: var(--sw-navy); }
+.account-email { font-size: 13px; color: var(--sw-text-light); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.role-badge { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
+.role-admin { background: var(--sw-blue-light); color: var(--sw-blue-dark); }
+.role-client { background: var(--sw-bg); color: var(--sw-text-light); }
+.account-you { font-size: 12px; color: var(--sw-text-light); width: 74px; text-align: center; flex-shrink: 0; }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+
+/* ---------- Orders (admin only) ---------- */
+.tab-count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 6px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: var(--sw-red);
+  color: var(--sw-white);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+.orders-hint { margin: -6px 0 14px; }
+.orders-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.order-card { border: 1px solid var(--sw-border); border-radius: 10px; padding: 14px; }
+.order-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.order-code { font-size: 16px; font-weight: 800; color: var(--sw-navy); letter-spacing: 0.04em; }
+.order-age { font-size: 12px; color: var(--sw-text-light); }
+.order-customer { display: flex; flex-direction: column; margin-top: 6px; min-width: 0; }
+.order-lines { list-style: none; margin: 10px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--sw-border); font-size: 13px; }
+.order-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.order-total { display: flex; justify-content: space-between; margin-top: 6px; font-weight: 700; color: var(--sw-navy); }
+.order-actions { display: flex; gap: 8px; margin-top: 12px; }
+.order-actions .btn { flex: 1; }
+
+/* ---------- Products (admin only) ---------- */
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.section-head .panel-title { margin: 0; }
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--sw-border);
+}
+.product-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.product-name { font-weight: 600; color: var(--sw-navy); }
+.product-meta { font-size: 13px; color: var(--sw-text-light); }
+.product-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.status-badge { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--sw-red-bg); color: var(--sw-red); flex-shrink: 0; }
+.product-form .confirm-title { margin-bottom: 4px; }
+.product-form input[type="text"],
+.product-form input[type="number"] { width: 100%; }
+.checkbox-row { display: flex; align-items: center; gap: 8px; font-weight: 500 !important; margin-top: 14px !important; cursor: pointer; }
+.checkbox-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--sw-blue); }
+.product-form .confirm-actions { margin-top: 18px; }
+
+/* ---------- Confirm dialog (see core/confirmDialog.js) ---------- */
+.btn-danger { background: var(--sw-red); color: var(--sw-white); }
+.btn-danger:hover { background: #b8384c; }
+.confirm-dialog {
+  /* Native <dialog> modals are centered by the browser (inset: 0; margin: auto). */
+  border: none;
+  padding: 0;
+  border-radius: 12px;
+  width: min(380px, calc(100vw - 32px));
+  background: var(--sw-white);
+  color: var(--sw-text);
+  box-shadow: 0 20px 48px rgba(28, 43, 57, 0.28);
+}
+.confirm-dialog[open] { animation: confirm-in 0.16s ease-out; }
+.confirm-dialog::backdrop {
+  background: rgba(28, 43, 57, 0.35);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+@keyframes confirm-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+/* Keep the page behind from scrolling while the dialog is open. */
+body:has(.confirm-dialog[open]) { overflow: hidden; }
+.confirm-body { padding: 24px 22px 20px; }
+.confirm-title { margin: 0 0 10px; font-size: 18px; color: var(--sw-navy); }
+.confirm-message { margin: 0; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.confirm-detail { margin: 10px 0 0; font-size: 13px; line-height: 1.4; color: var(--sw-text-light); white-space: pre-line; }
+.confirm-note { margin: 12px 0 0; font-size: 13px; line-height: 1.4; font-weight: 700; color: var(--sw-navy); }
+.confirm-actions { display: flex; gap: 10px; margin-top: 22px; }
+.confirm-actions .btn { flex: 1; min-height: 44px; }
+
+/* ---------- Mobile (most invoicing happens from a phone) ---------- */
+@media (max-width: 640px) {
+  /* 16px keeps iOS Safari from zooming in when an input gets focus. */
+  input, select { font-size: 16px !important; }
+
+  .btn { min-height: 44px; }
+  .btn-small { min-height: 36px; }
+
+  .login-screen { padding: 16px; align-items: flex-start; padding-top: 12vh; }
+  .login-card { padding: 28px 20px; }
+
+  .topbar { padding: 10px 16px; gap: 12px; position: sticky; top: 0; z-index: 10; }
+  .topbar-brand { font-size: 18px; flex-shrink: 0; }
+  .topbar-user { gap: 10px; font-size: 13px; }
+  /* Admins have 4 tabs: keep them on one line and let the bar scroll sideways. */
+  .tabbar { padding: 0 16px; display: flex; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tab { margin-right: 18px; flex-shrink: 0; }
+  .account-form { max-width: none; }
+  .accounts-search { max-width: none; }
+  .account-form .btn { align-self: stretch; }
+  .account-row { flex-wrap: wrap; }
+  .product-row { flex-wrap: wrap; }
+  .product-actions { width: 100%; }
+  .product-actions .btn { flex: 1; }
+
+  .content { padding: 0; }
+  .panel { border: none; border-radius: 0; padding: 16px; min-height: calc(100vh - 100px); }
+
+  .panel-header { flex-direction: column; gap: 4px; padding-bottom: 12px; margin-bottom: 14px; }
+
+  /* Product picker: select on its own row, quantity + add button below. */
+  .add-product-row { flex-wrap: wrap; gap: 8px; }
+  .add-product-row .picker { flex: 1 1 100%; }
+  .picker-input { padding: 12px; }
+  .picker-list { max-height: 50vh; }
+  .qty-input-standalone { width: 80px; padding: 10px; text-align: center; }
+  .add-product-row .btn { flex: 1; }
+
+  /* Invoice table becomes one card per line:
+     name ................. [✕]
+     $4.500 c/u   [ 4 ]   $18.000 */
+  .table-wrapper { margin-top: 14px; overflow: visible; }
+  .invoice-table thead { display: none; }
+  .invoice-table, .invoice-table tbody { display: block; }
+  .invoice-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "name name remove"
+      "price qty subtotal";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--sw-border);
+  }
+  .invoice-table td { padding: 0; border: none; }
+  .cell-name { grid-area: name; font-weight: 600; color: var(--sw-navy); }
+  .cell-price { grid-area: price; font-size: 13px; color: var(--sw-text-light); }
+  .cell-price::after { content: " c/u"; }
+  .cell-qty { grid-area: qty; }
+  .cell-subtotal { grid-area: subtotal; font-weight: 700; text-align: right; min-width: 80px; }
+  .cell-remove { grid-area: remove; justify-self: end; }
+  .qty-input { width: 64px; padding: 8px; text-align: center; }
+  .btn-icon-remove { width: 36px; height: 36px; }
+
+  /* Total and send button stay pinned to the bottom of the screen. */
+  .checkout {
+    position: sticky;
+    bottom: 0;
+    margin: 18px -16px -16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--sw-white);
+    border-top: 1px solid var(--sw-border);
+    box-shadow: 0 -6px 16px rgba(28, 43, 57, 0.06);
+  }
+  .totals { margin: 0; padding: 0; border: none; }
+  .totals-row:not(.totals-row-final) { display: none; }
+  .totals-row { justify-content: space-between; padding: 0; }
+  .send-row { margin-top: 10px; gap: 8px; }
+  .btn-danger-ghost { padding: 10px 12px; }
+  .btn-whatsapp { flex: 1; padding: 10px 12px; }
+}

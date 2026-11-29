@@ -1,0 +1,19 @@
+node_modules/
+# Keys and secrets: never commit
+*serviceAccount*.json
+*.pem
+*.key
+.env*
+# Local settings (WhatsApp number); copy from js/config.example.js
+js/config.js
+.claude/settings.local.json
+# Emulator logs (contain local paths)
+*.log
+.firebase/
+.DS_Store
+test-results/
+playwright-report/
+# copied from ../firestore.rules before each emulator run
+tests/firestore.rules
+tests/capturas/
+tests/.tmp/

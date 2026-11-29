@@ -1,0 +1,11 @@
+{
+  "name": "surtiweb-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node seed-products.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.10.0"
+  }
+}

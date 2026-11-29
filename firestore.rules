@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // users/{uid} is what grants access: an account without a profile can sign
+    // in to Firebase Auth but cannot read anything. Only admins create, change
+    // or delete profiles, so nobody can give themselves access or a role.
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function hasProfile() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function isAdmin() {
+      return hasProfile() && profile().role == 'admin';
+    }
+    // Short plain text: limits size and keeps HTML out of what other users see.
+    function isShortText(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max && !value.matches('.*[<>].*');
+    }
+    function isValidProfile(data) {
+      return data.keys().hasOnly(['email', 'displayName', 'role', 'searchTokens'])
+        && isShortText(data.email, 254)
+        && isShortText(data.displayName, 100)
+        && data.searchTokens is list && data.searchTokens.size() <= 1000
+        && data.role in ['admin', 'client'];
+    }
+
+    match /users/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create: if isAdmin() && isValidProfile(request.resource.data);
+      // An admin can't change their own role, so the last admin can't lock
+      // everyone out by mistake.
+      allow update: if isAdmin() && isValidProfile(request.resource.data)
+        && (request.auth.uid != uid || request.resource.data.role == resource.data.role);
+      // Admins cannot delete themselves, so at least one admin always remains.
+      allow delete: if isAdmin() && request.auth.uid != uid;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasOnly(['name', 'price', 'unit', 'stock', 'active', 'lastOrderId', 'reservations'])
+        && isShortText(data.name, 100)
+        && data.price is int && data.price >= 0
+        && data.stock is int && data.stock >= 0
+        && isShortText(data.unit, 30)
+        && data.active is bool
+        && data.get('reservations', {}) is map;
+    }
+
+    // Stock is reserved product by product: when a customer sends an order,
+    // each product lowers its own stock and records the reservation under the
+    // order id, with the quantity, price and name the product has right now.
+    // Each product checks only itself, so an order can hold any number of
+    // products and nobody can fake prices, names or quantities.
+    function isOrderReservation(productId) {
+      let before = resource.data;
+      let after = request.resource.data;
+      let orderId = after.lastOrderId;
+      let orderPath = /databases/$(database)/documents/orders/$(orderId);
+      let reserved = after.reservations[orderId];
+      return hasProfile()
+        && before.active == true
+        && after.diff(before).affectedKeys().hasOnly(['stock', 'lastOrderId', 'reservations'])
+        && after.reservations.diff(before.get('reservations', {})).affectedKeys().hasOnly([orderId])
+        && !(orderId in before.get('reservations', {}))
+        && reserved.keys().hasOnly(['quantity', 'price', 'name'])
+        && reserved.quantity is int && reserved.quantity > 0
+        && reserved.quantity == before.stock - after.stock
+        && reserved.price == before.price
+        && reserved.name == before.name
+        && after.stock >= 0
+        // The order must be new, created in this same transaction, and theirs.
+        && !exists(orderPath)
+        && getAfter(orderPath).data.uid == request.auth.uid;
+    }
+
+    // Customers only see products for sale; admins see the whole catalog.
+    match /products/{id} {
+      allow read: if hasProfile() && (isAdmin() || resource.data.active == true);
+      allow create: if isAdmin() && isValidProduct(request.resource.data);
+      allow update: if (isAdmin() && isValidProduct(request.resource.data)) || isOrderReservation(id);
+      allow delete: if isAdmin();
+    }
+
+    // An order only says who ordered and when; its products, quantities and
+    // prices are the reservations recorded on each product (see above).
+    match /orders/{orderId} {
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if hasProfile()
+        && request.resource.data.keys().hasOnly(['uid', 'customerName', 'customerEmail', 'invoiceId', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.customerName == profile().displayName
+        && request.resource.data.customerEmail == profile().email
+        && isShortText(request.resource.data.invoiceId, 40)
+        && request.resource.data.status == 'pendiente'
+        && request.resource.data.createdAt == request.time;
+      // Admins close a pending order once: confirmed (it arrived on WhatsApp)
+      // or cancelled (it didn't; the app gives the units back to the stock).
+      allow update: if isAdmin()
+        && resource.data.status == 'pendiente'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'closedAt'])
+        && request.resource.data.status in ['confirmado', 'cancelado'];
+      allow delete: if isAdmin();
+    }
+  }
+}
