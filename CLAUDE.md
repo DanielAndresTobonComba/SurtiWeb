@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Contexto de sesión
 
-Al empezar, leer `.claude/napkin.md` (reglas repetidas) y `.claude/estado.md` (estado actual y problemas conocidos) en vez de releer el código; actualizar `estado.md` al terminar cambios relevantes. Usar ponytail en tareas de código.
+Al empezar, leer `.claude/napkin.md` (reglas repetidas) y `.claude/estado.md` (estado actual, problemas y pendientes) en vez de releer el código. Seguir las reglas de mantenimiento de `estado.md`: detectar con `git status`/`git rev-parse` si el usuario editó a mano y actualizarlo en segundo plano; actualizarlo tras cada cambio; y cerrar cada respuesta que haga cambios con un recordatorio corto de sus Pendientes. No hacer commit ni push (lo hace el usuario). Usar ponytail en tareas de código.
 
 ## Qué es
 

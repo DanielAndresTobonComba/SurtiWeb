@@ -7,6 +7,8 @@
       "scripts/**",
       "tests/**",
       "data/**",
+      "**/*.md",
+      "**/*.log",
       "**/.*",
       "**/node_modules/**",
       "**/*serviceAccount*.json"
