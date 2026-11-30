@@ -1,3 +1,5 @@
+import { withFeedback } from '../../../core/buttonFeedback.js';
+
 export class LoginView {
   /**
    * @param {import('../application/LoginUseCase.js').LoginUseCase} loginUseCase
@@ -19,7 +21,9 @@ export class LoginView {
       const password = String(formData.get('password') || '');
 
       try {
-        const user = await this.loginUseCase.execute(email, password);
+        const user = await withFeedback(formEl.querySelector('button[type="submit"]'), () =>
+          this.loginUseCase.execute(email, password)
+        );
         this.sessionStore.save(user);
         this.onLoginSuccess(user);
       } catch (err) {

@@ -8,7 +8,7 @@ Leer esto primero en cada sesión en vez de releer el código. Arquitectura y co
 3. Cada vez que se hagan cambios, cerrar la respuesta con un recordatorio corto de los **Pendientes** de abajo.
 4. No hacer commit ni push; el usuario revisa y commitea.
 
-**Sincronizado con:** HEAD `ba2941f` + cambios sin commitear: `firebase.json` (ignore de `*.md` y `*.log`), `COMANDOS.md` (nuevo), `.claude/estado.md`. Última actualización: 2026-11-29.
+**Sincronizado con:** HEAD `09dda93` ("cambios", commiteado y subido por el usuario: `firebase.json`, `COMANDOS.md`, `CLAUDE.md`, `estado.md`) + cambios sin commitear del feedback de botones: `js/core/buttonFeedback.js` (nuevo), `css/styles.css`, `js/app.js`, `js/features/auth/ui/LoginView.js`, y este `estado.md`. Última actualización: 2026-11-29.
 
 ## Git
 Repo privado `DanielAndresTobonComba/SurtiWeb` (rama `main`). Identidad local personal (no la global corporativa); remoto por el alias SSH `github-personal` (clave `~/.ssh/id_ed25519_personal`). El Firebase CLI está logueado con la cuenta personal (`firebase login:list`, verificado 2026-11-29). Commits sin trailer `Co-Authored-By`. Historial reescrito a un solo commit limpio (2026-11-29) para sacar los logs del emulador y el número de WhatsApp.
@@ -25,6 +25,7 @@ Tamaños útiles: app.js 335, FirestoreOrderRepository 186, firestore.rules 106,
 - Pedido/stock: `orders/infrastructure/FirestoreOrderRepository.js` (placeOrder, _close, watchPending) + `isOrderReservation` en `firestore.rules`.
 - Factura: `invoice/domain/Invoice.js` (syncWithCatalog, limitToStock) + `InvoiceTableView`.
 - Cableado y flujo de envío: `js/app.js` (reserveStock, bootstrap*).
+- Botones Ingresar y Cerrar sesión: `withFeedback(button, task)` en `js/core/buttonFeedback.js` (spinner mientras corre, palomita 700 ms al terminar; clases `is-loading`/`is-success` en `styles.css`). Probado solo visualmente en una página de prueba; no se corrieron las suites de Playwright.
 - Búsquedas: `js/core/search.js` (`normalize`, `MIN_SEARCH_LENGTH`), usado por selector, admin de productos y cuentas.
 - Cuentas: `FirebaseAccountRepository` (app secundaria, contraseña aleatoria, correo de reset).
 - Config pública Firebase: `js/core/firebase.js`. CSP, headers y archivos excluidos del hosting: `firebase.json`.
@@ -40,7 +41,7 @@ Tamaños útiles: app.js 335, FirestoreOrderRepository 186, firestore.rules 106,
 ## Pendientes
 
 **Hacer ya**
-- Redesplegar el hosting (`firebase deploy --only hosting`): `https://surtiweb.web.app/firestore-debug.log` está público (200) y contiene la ruta local. `firebase.json` ya excluye `*.md` y `*.log` (sin commitear), pero el sitio no se actualiza hasta el deploy.
+- Redesplegar el hosting (`firebase deploy --only hosting`): `https://surtiweb.web.app/firestore-debug.log` está público (200) y contiene la ruta local. `firebase.json` ya excluye `*.md` y `*.log` (commiteado en `09dda93`), pero el sitio no se actualiza hasta el deploy.
 - Borrar los dos `firestore-debug.log` del disco (ya ignorados; se regeneran con el emulador).
 - Borrar la llave de service account (`~/.config/surtiweb/serviceAccountKey.json`) en la consola si no se va a re-sembrar pronto.
 

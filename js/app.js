@@ -42,6 +42,7 @@ import { CancelOrderUseCase } from './features/orders/application/CancelOrderUse
 import { PendingOrdersView } from './features/orders/ui/PendingOrdersView.js';
 
 import { confirmDialog } from './core/confirmDialog.js';
+import { withFeedback } from './core/buttonFeedback.js';
 import { WHATSAPP_NUMBER } from './config.js';
 
 import { SendInvoiceUseCase } from './features/whatsapp/application/SendInvoiceUseCase.js';
@@ -78,9 +79,15 @@ function showLogin() {
 
 // Reload after signing out so nothing from this session (catalog, admin
 // section) is left in memory for whoever signs in next.
-document.getElementById('logout-btn').addEventListener('click', async () => {
-  await sessionStore.clear();
-  LocalStorageInvoiceDraftStore.clearAll();
+document.getElementById('logout-btn').addEventListener('click', async (event) => {
+  try {
+    await withFeedback(event.currentTarget, async () => {
+      await sessionStore.clear();
+      LocalStorageInvoiceDraftStore.clearAll();
+    });
+  } catch {
+    return; // the button is back to normal; the session is still open
+  }
   location.reload();
 });
 

@@ -63,6 +63,39 @@ input, select { font-family: inherit; }
 .btn-danger-ghost { background: transparent; color: var(--sw-red); border: 1px solid var(--sw-red); padding: 12px 18px; }
 .btn-danger-ghost:hover { background: var(--sw-red-bg); }
 
+/* Loading / success feedback (js/core/buttonFeedback.js): the label turns
+   invisible, so the button keeps its size, and a spinner or check mark shows. */
+.btn-primary { --fx: var(--sw-white); }
+.btn-ghost { --fx: var(--sw-blue); }
+.btn.is-loading, .btn.is-success { position: relative; color: transparent; pointer-events: none; }
+.btn.is-loading:disabled, .btn.is-success:disabled { opacity: 1; } /* beats .btn:disabled */
+.btn.is-loading::after, .btn.is-success::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+}
+.btn.is-loading::after {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid var(--fx, var(--sw-blue));
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.7s linear infinite;
+}
+.btn.is-success::after {
+  width: 6px;
+  height: 11px;
+  margin: -7px 0 0 -3px;
+  border: solid var(--fx, var(--sw-blue));
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn.is-loading::after { animation-duration: 2s; } }
+
 /* ---------- Login screen ---------- */
 .login-screen {
   min-height: 100vh;
