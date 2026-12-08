@@ -7,6 +7,8 @@ node_modules/
 # Local settings (WhatsApp number); copy from js/config.example.js
 js/config.js
 .claude/settings.local.json
+# Working notes with known weaknesses and security to-dos: keep out of a public repo
+.claude/estado.md
 # Emulator logs (contain local paths)
 *.log
 .firebase/

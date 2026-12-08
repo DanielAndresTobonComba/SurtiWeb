@@ -4,6 +4,7 @@
 // Images are saved to tests/capturas/.
 import { test, expect } from '@playwright/test';
 import { readFileSync, mkdirSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore, Timestamp, FieldValue } from 'firebase-admin/firestore';
@@ -11,7 +12,9 @@ import { getFirestore, Timestamp, FieldValue } from 'firebase-admin/firestore';
 test.skip(!process.env.CAPTURAS, 'Solo con "npm run capturas"');
 
 const OUT = new URL('./capturas/', import.meta.url).pathname;
-const ADMIN = { email: 'admin@surtiweb.test', password: 'Admin-SurtiWeb-2026', displayName: 'Administrador SurtiWeb' };
+// New random password every run, so no credentials live in the repository.
+const PASSWORD = `Pc-${randomBytes(18).toString('base64url')}`;
+const ADMIN = { email: 'admin@surtiweb.test', password: PASSWORD, displayName: 'Administrador SurtiWeb' };
 const CLIENTS = [
   { email: 'tienda.lospinos@surtiweb.test', displayName: 'Tienda Los Pinos' },
   { email: 'pedidos.elsol@surtiweb.test', displayName: 'Supermercado El Sol' },
@@ -32,7 +35,7 @@ async function seed() {
   const db = getFirestore(app);
   const users = {};
   for (const [u, role] of [[ADMIN, 'admin'], ...CLIENTS.map((c) => [c, 'client'])]) {
-    const created = await auth.createUser({ email: u.email, password: u.password || 'Cliente-2026', displayName: u.displayName });
+    const created = await auth.createUser({ email: u.email, password: PASSWORD, displayName: u.displayName });
     await db.doc(`users/${created.uid}`).set({ email: u.email, displayName: u.displayName, role, searchTokens: searchTokens(u.displayName, u.email) });
     users[u.email] = created.uid;
   }
